@@ -15,6 +15,12 @@ CheckConnection()
 App.post('/add/users',async (req,res) => {
     let {name,age,department}=req.body
     try{
+       if(!name || !age || !department){
+            return res.status(400).json({
+                success:false,
+                message:"Please Provide Valid Input"
+            })
+       }
        let Sql=`INSERT INTO Student (name,age,department) VALUES (?,?,?)`;
        await Db.query(Sql,[name,age,department])
        res.status(200).json({

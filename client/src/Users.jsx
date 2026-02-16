@@ -2,6 +2,8 @@ import React from 'react'
 import { useState } from 'react'
 import Axios from 'axios'
 import { useEffect } from 'react'
+import CountUp from 'react-countup'
+
 
 function Users() {
   let [Users,setUsers]=useState([])
@@ -66,9 +68,46 @@ function Users() {
     }
   }
 
+  let [name,setname]=useState("")
+  let [age,setage]=useState("")
+  let [department,setdepartment]=useState("")
+
+  async function SendingData(e) {
+    e.preventDefault()
+    try{
+      let res=await Axios.post('http://localhost:5000/add/users',{name,age,department})
+      alert(res.data.message)
+    }
+    catch(err){
+       console.log(err.response?.data?.message||err.message);
+        
+    }
+  }
+        
+
   return (
     <>
+
     <section className='container-fluid'>
+    <div className="container">
+    <div className="row">
+    <div className="col-lg-6 mx-auto">
+    <form onSubmit={(e)=>SendingData(e)}>
+   
+    <input type="text" className='form-control' placeholder='Name'  onChange={(e)=>setname(e.target.value)}/> <br /> <br />
+   
+    <input type="number" className='form-control' placeholder='age' onChange={(e)=>setage(e.target.value)} /> <br /> <br />
+   
+    <input type="text" className='form-control' placeholder='Department' onChange={(e)=>setdepartment(e.target.value)} /> <br /> <br />
+   
+    <input type="submit" className='form-control' />
+    </form>
+    </div>
+    </div>
+    </div>
+    </section>
+
+    <section className='container-fluid my-5'>
     <div className="container">
     <table className='table table-success'>
     <thead>
@@ -99,7 +138,22 @@ function Users() {
     </div>
     </section>
 
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
 
+    <section>
+    <div className="container">
+    <CountUp start={0} end={2000} duration={5.5}/> <br />
+    <CountUp start={0} end={1000} duration={5.5}/> <br />
+    <CountUp start={0} end={3000} duration={5.5}/> <br />
+    </div>
+    </section>
+
+
+    {/* MODAL FOR UPDATE */}
     <div className="modal" id='updatemodal'>
     <div className="modal-dialog">
     <div className="modal-content">
@@ -121,7 +175,7 @@ function Users() {
       </div>
     </div>
   </div>
-</div>
+   </div>
     </>
   )
 }
